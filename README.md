@@ -1,2 +1,2 @@
 # Servant-Leadership-Institute
-TheSLPWcoure.
+The Servant Leadership Pathway Course 
