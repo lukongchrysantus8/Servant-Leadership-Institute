@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servant Leadership Institute - The Servant Leadership Transformation Pathway</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0052A3;
+            --dark-navy: #001F3F;
+            --accent-white: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --text-light: #555555;
+            --border-light: #E0E0E0;
+            --success-green: #27AE60;
+            --warning-orange: #E67E22;
+            --danger-red: #E74C3C;
+            --light-bg: #F8FAFB;
+            --gold-accent: #D4AF37;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #FFFFFF 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, var(--primary-blue) 100%);
+            color: var(--accent-white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid var(--accent-white);
+            color: var(--accent-white);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle:hover {
+            background: var(--accent-white);
+            color: var(--primary-blue);
+        }
+
+        .auth-button {
+            background: var(--gold-accent);
+            color: var(--dark-navy);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Home Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+            color: var(--accent-white);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 52, 163, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--gold-accent);
+            color: var(--dark-navy);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-white);
+            border: 2px solid var(--accent-white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-white);
+            color: var(--primary-blue);
+        }
+
+        /* Content Sections */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .mission-card, .vision-card, .value-card {
+            background: var(--accent-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .mission-card h2, .vision-card h2, .value-card h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .mission-card p, .vision-card p, .value-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .value-proposition {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .value-proposition h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .value-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .value-item::before {
+            content: "🔷";
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .value-item p {
+            color: var(--text-light);
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        /* Course Module Display */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: var(--accent-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 52, 163, 0.2);
+            border-color: var(--primary-blue);
+        }
+
+        .module-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052A3 100%);
+            color: var(--accent-white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .module-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .module-content {
+            padding: 1.5rem;
+        }
+
+        .module-focus {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .module-focus li {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-status {
+            padding: 1rem;
+            background: var(--light-bg);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .status-locked {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        .status-completed {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .status-in-progress {
+            background: var(--warning-orange);
+            color: white;
+        }
+
+        /* Auth Forms */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-form-container {
+            background: var(--accent-white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .form-buttons button {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: var(--dark-navy);
+        }
+
+        .btn-cancel {
+            background: var(--border-light);
+            color: var(--text-dark);
+        }
+
+        .btn-cancel:hover {
+            background: #D0D0D0;
+        }
+
+        .form-toggle {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-light);
+        }
+
+        .form-toggle a {
+            color: var(--primary-blue);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .form-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        /* Lesson Display */
+        .lesson-container {
+            background: var(--accent-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .lesson-header {
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .lesson-header h1 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-section {
+            margin-bottom: 2rem;
+        }
+
+        .lesson-section h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lesson-section p, .lesson-section li {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .lesson-section ul {
+            margin-left: 2rem;
+        }
+
+        .bible-verse {
+            background: linear-gradient(135deg, #F0F5FF 0%, #E8F0FF 100%);
+            border-left: 4px solid var(--primary-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-style: italic;
+            color: #333;
+        }
+
+        .scripture-reference {
+            text-align: right;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-top: 0.5rem;
+        }
+
+        .quote-box {
+            background: var(--light-bg);
+            border-left: 4px solid var(--gold-accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--accent-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .quiz-header {
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-header h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success-green);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 2px solid transparent;
+        }
+
+        .question-card.active {
+            border-color: var(--primary-blue);
+        }
+
+        .question-number {
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background: var(--accent-white);
+            border: 2px solid var(--border-light);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-blue);
+            background: #F5F9FF;
+        }
+
+        .option-btn.selected {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .option-btn.correct {
+            background: var(--success-green);
+            color: white;
+            border-color: var(--success-green);
+        }
+
+        .option-btn.incorrect {
+            background: var(--danger-red);
+            color: white;
+            border-color: var(--danger-red);
+        }
+
+        .quiz-navigation {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: space-between;
+        }
+
+        .btn-nav {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-prev {
+            background: var(--light-bg);
+            color: var(--text-dark);
+        }
+
+        .btn-prev:hover {
+            background: var(--border-light);
+        }
+
+        .btn-next {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: var(--dark-navy);
+        }
+
+        .btn-submit-quiz {
+            background: var(--success-green);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-submit-quiz:hover {
+            background: #229954;
+        }
+
+        .quiz-results {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #E8F4FF 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .results-message {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .results-status {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-passed {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .results-failed {
+            background: var(--danger-red);
+            color: white;
+        }
+
+        /* Certificate */
+        .certificate {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5DC 100%);
+            border: 8px solid var(--primary-blue);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 2rem auto;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .certificate::before {
+            content: "★";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: var(--gold-accent);
+        }
+
+        .certificate-header {
+            border-bottom: 3px solid var(--primary-blue);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .certificate-title {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .certificate-content {
+            margin-bottom: 2rem;
+        }
+
+        .cert-label {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-value {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .certificate-footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .signature-line {
+            text-align: center;
+        }
+
+        .signature-line p {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .signature-name {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--accent-white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(0, 52, 163, 0.2);
+        }
+
+        .pricing-location {
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-amount {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .payment-methods {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .payment-methods h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .payment-method {
+            background: var(--accent-white);
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+            color: var(--accent-white);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-container h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--gold-accent);
+        }
+
+        .contact-label {
+            color: var(--gold-accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-value {
+            color: var(--accent-white);
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+            color: var(--accent-white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--accent-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .value-list {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certificate-footer {
+                grid-template-columns: 1fr;
+            }
+
+            .certificate {
+                padding: 2rem 1rem;
+            }
+
+            .certificate-title {
+                font-size: 1.8rem;
+            }
+
+            .cert-value {
+                font-size: 1.2rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .language-toggle, .auth-button {
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🔷 SERVANT LEADERSHIP INSTITUTE</div>
+            <div class="nav-controls">
+                <button class="language-toggle" onclick="toggleLanguage()" id="langBtn">Français</button>
+                <button class="auth-button" onclick="showAuthModal()" id="authBtn">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Section -->
+        <section class="section active" id="homeSection">
+            <div class="hero">
+                <h1 id="heroTitle">Servant Leadership Institute</h1>
+                <p id="heroSubtitle">The Servant Leadership Transformation Pathway</p>
+                <p id="heroDesc">Transform your leadership journey through biblical principles, character development, and divine alignment. Become a Christ-centered leader who serves with integrity, humility, and purpose.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showAuthModal('signup')" id="enrollBtn">Enroll Now</button>
+                    <button class="btn-secondary" onclick="showSection('courseSection')" id="exploreBtn">Explore Course</button>
+                </div>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="mission-vision">
+                <div class="mission-card">
+                    <h2 id="missionTitle">🎯 Mission Statement</h2>
+                    <p id="missionText">To equip, develop, and transform men and women into Christ-centered servant leaders who lead through stewardship, integrity, and values, impacting families, organizations, and nations through purposeful influence and divine alignment.</p>
+                </div>
+                <div class="vision-card">
+                    <h2 id="visionTitle">👁️ Vision Statement</h2>
+                    <p id="visionText">To raise a global generation of servant leaders who reflect the character of Jesus Christ, leading with humility, excellence, and wisdom—transforming society through service, stewardship, and godly influence.</p>
+                </div>
+            </div>
+
+            <!-- Value Proposition -->
+            <div class="value-proposition">
+                <h2 id="valueTitle">💡 Value Proposition</h2>
+                <p id="valueIntro">The Servant Leadership Institute exists to provide a transformational leadership pathway that goes beyond theory into identity formation, character development, and practical leadership application.</p>
+                <p style="font-weight: 600; color: var(--text-dark); margin-bottom: 1.5rem;" id="valueOffer">We offer:</p>
+                <div class="value-list">
+                    <div class="value-item">
+                        <p>A structured servant leadership transformation system</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Deep biblical and practical leadership training</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Focus on identity, healing, stewardship, and influence</p>
+                    </div>
+                    <div class="value-item">
+                        <p>Development of leaders who lead by values, not position</p>
+                    </div>
+                    <div class="value-item">
+                        <p>A certification process that validates true leadership transformation</p>
+                    </div>
+                </div>
+                <div class="tagline" id="tagline">👉 We don't just train leaders. We form servant leaders who transform environments.</div>
+            </div>
+
+            <!-- Quick Contact Section -->
+            <div style="margin-top: 3rem;">
+                <h2 style="color: var(--primary-blue); text-align: center; margin-bottom: 2rem; font-size: 1.8rem;" id="quickContactTitle">Program Coordinator - Direct Contact</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <div style="background: linear-gradient(135deg, #E8F4FF 0%, #F0F8FF 100%); padding: 2rem; border-radius: 12px; border-left: 5px solid var(--primary-blue); text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">📧</div>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;" id="emailContactLabel">Email Address</p>
+                        <p style="color: var(--primary-blue); font-size: 1.1rem; font-weight: 700;">lukongchrysantus7@gmail.com</p>
+                        <button onclick="sendEmail('lukongchrysantus7@gmail.com')" class="btn-primary" style="margin-top: 1rem; width: 100%;" id="sendEmailBtn">Send Email</button>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #E8F4FF 0%, #F0F8FF 100%); padding: 2rem; border-radius: 12px; border-left: 5px solid var(--primary-blue); text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">📞</div>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;" id="callLabel">Call</p>
+                        <p style="color: var(--primary-blue); font-size: 1.1rem; font-weight: 700;">+237 651 627 357</p>
+                        <button onclick="callNumber('651627357')" class="btn-primary" style="margin-top: 1rem; width: 100%;" id="callBtn">Call Now</button>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #E8F4FF 0%, #F0F8FF 100%); padding: 2rem; border-radius: 12px; border-left: 5px solid var(--primary-blue); text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 1rem;">💬</div>
+                        <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;" id="whatsappLabel">WhatsApp</p>
+                        <p style="color: var(--primary-blue); font-size: 1.1rem; font-weight: 700;">+237 671 187 375</p>
+                        <button onclick="openWhatsApp('671187375')" class="btn-primary" style="margin-top: 1rem; width: 100%;" id="whatsappBtn">Message on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Overview Section -->
+            <div style="margin-top: 3rem;">
+                <h2 style="color: var(--primary-blue); text-align: center; margin-bottom: 2rem; font-size: 1.8rem;" id="pricingOverviewTitle">Course Pricing</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FF 100%); padding: 2rem; border-radius: 12px; border: 3px solid var(--primary-blue); text-align: center;">
+                        <p style="color: var(--text-light); font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;" id="cameroonPricingLabel">For Cameroonians</p>
+                        <div style="font-size: 3rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 1rem;">50,000 FRS</div>
+                        <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <p style="color: var(--primary-blue); font-weight: 600; margin-bottom: 1rem;" id="paymentMethodsTitle">Payment Methods:</p>
+                            <div style="color: var(--text-dark); font-weight: 500; margin-bottom: 0.5rem;">📱 <strong>Momo:</strong> 651627357</div>
+                            <div style="color: var(--text-dark); font-weight: 500; margin-bottom: 0.5rem;">💳 <strong>OM:</strong> 694901393</div>
+                            <div style="color: var(--text-dark); font-weight: 500;">💰 <strong>Credit Card</strong></div>
+                        </div>
+                        <button class="btn-primary" onclick="showAuthModal('signup')" style="width: 100%; font-size: 1rem; padding: 0.9rem;" id="enrollCameroonBtn2">Enroll Now</button>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FF 100%); padding: 2rem; border-radius: 12px; border: 3px solid var(--primary-blue); text-align: center;">
+                        <p style="color: var(--text-light); font-weight: 600; margin-bottom: 1rem; font-size: 1.1rem;" id="foreignPricingLabel">For International (Foreign)</p>
+                        <div style="font-size: 3rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 1rem;">$150 USD</div>
+                        <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <p style="color: var(--primary-blue); font-weight: 600; margin-bottom: 1rem;" id="intlPaymentMethodsTitle">Payment Methods:</p>
+                            <div style="color: var(--text-dark); font-weight: 500; margin-bottom: 0.5rem;">💳 <strong>Credit Card</strong></div>
+                            <div style="color: var(--text-dark); font-weight: 500; margin-bottom: 0.5rem;">🔗 <strong>PayPal</strong></div>
+                            <div style="color: var(--text-dark); font-weight: 500;">🌐 <strong>Bank Transfer</strong></div>
+                        </div>
+                        <button class="btn-primary" onclick="showAuthModal('signup')" style="width: 100%; font-size: 1rem; padding: 0.9rem;" id="enrollForeignBtn2">Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Section -->
+        <section class="section" id="courseSection">
+            <h1 style="color: var(--primary-blue); margin-bottom: 2rem; text-align: center;" id="courseTitle">The Servant Leadership Transformation Pathway</h1>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 1rem; font-weight: 500;" id="courseSubtitle">10 Transformational Modules: Identity → Formation → Stewardship → Influence → Legacy</p>
+            
+            <!-- Free Teaser Module -->
+            <div style="background: linear-gradient(135deg, #FFF9E6 0%, #FFFAF0 100%); border: 2px solid var(--gold-accent); padding: 1.5rem; border-radius: 12px; margin-bottom: 3rem; text-align: center;">
+                <p style="color: var(--text-dark); font-weight: 600; margin-bottom: 0.5rem;" id="teaserLabel">🎁 Free Preview</p>
+                <p style="color: var(--text-light); margin-bottom: 1rem;" id="teaserDesc">Access the first module as a free teaser to experience our transformational methodology.</p>
+                <button class="btn-primary" onclick="startModule(1)" id="startTeaserBtn">Start Free Module 1</button>
+            </div>
+
+            <div class="modules-grid" id="modulesGrid"></div>
+        </section>
+
+        <!-- Lesson Section -->
+        <section class="section" id="lessonSection">
+            <button class="btn-secondary" onclick="showSection('courseSection')" style="margin-bottom: 2rem;" id="backToModulesBtn">← Back to Modules</button>
+            <div class="lesson-container" id="lessonContent"></div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="section" id="quizSection">
+            <button class="btn-secondary" onclick="showSection('lessonSection')" style="margin-bottom: 2rem;" id="backToLessonBtn">← Back to Lesson</button>
+            <div class="quiz-container" id="quizContent"></div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="section" id="dashboardSection">
+            <div class="dashboard-header">
+                <h1 id="dashboardTitle">My Learning Dashboard</h1>
+                <p id="dashboardWelcome">Welcome back! Continue your transformation journey.</p>
+            </div>
+
+            <div class="dashboard-stats" id="dashboardStats"></div>
+
+            <h2 style="color: var(--primary-blue); margin-bottom: 2rem;" id="myProgressTitle">My Module Progress</h2>
+            <div class="modules-grid" id="progressGrid"></div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="section" id="pricingSection">
+            <h1 style="color: var(--primary-blue); margin-bottom: 2rem; text-align: center;" id="pricingTitle">Course Pricing</h1>
+            <div class="pricing-container">
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-location" id="cameroonLabel">Cameroonians</div>
+                        <div class="pricing-amount">50,000 FRS</div>
+                        <button class="btn-primary" onclick="showAuthModal('signup')" id="enrollCameroonBtn">Enroll Now</button>
+                        <div class="payment-methods">
+                            <h4 id="paymentMethodsLabel">Payment Methods:</h4>
+                            <div class="payment-method">📱 Momo: 651627357</div>
+                            <div class="payment-method">💳 OM: 694901393</div>
+                            <div class="payment-method">💰 Credit Card</div>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-location" id="foreignLabel">International (Foreign)</div>
+                        <div class="pricing-amount">$150</div>
+                        <button class="btn-primary" onclick="showAuthModal('signup')" id="enrollForeignBtn">Enroll Now</button>
+                        <div class="payment-methods">
+                            <h4 id="paymentMethodsLabel2">Payment Methods:</h4>
+                            <div class="payment-method">💳 Credit Card</div>
+                            <div class="payment-method">🔗 PayPal</div>
+                            <div class="payment-method">🌐 Bank Transfer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contactSection">
+            <div class="contact-container">
+                <div class="contact-content">
+                    <h2 id="contactTitle">Program Coordinator</h2>
+                    <div class="contact-item">
+                        <div class="contact-label" id="nameLabel">Name</div>
+                        <div class="contact-value">Lukong Chrysantus</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label" id="emailLabel">Email</div>
+                        <div class="contact-value">lukongchrysantus7@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label" id="phoneLabel">Telephone</div>
+                        <div class="contact-value">651627357</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label" id="whatsappLabel">WhatsApp</div>
+                        <div class="contact-value">671187375</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-form-container">
+            <!-- Sign In Form -->
+            <form id="signInForm" class="auth-form" onsubmit="handleSignIn(event)">
+                <div class="form-header">
+                    <h2 id="signInTitle">Sign In</h2>
+                    <p id="signInDesc">Access your learning dashboard</p>
+                </div>
+                <div class="form-group">
+                    <label for="signInEmail" id="emailFieldLabel">Email Address</label>
+                    <input type="email" id="signInEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="signInPassword" id="passwordFieldLabel">Password</label>
+                    <input type="password" id="signInPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="form-buttons button btn-submit" id="signInBtn">Sign In</button>
+                    <button type="button" class="form-buttons button btn-cancel" onclick="closeAuthModal()" id="cancelBtn">Cancel</button>
+                </div>
+                <div class="form-toggle">
+                    <p id="noAccountText">Don't have an account? <a onclick="toggleAuthForm()" id="goToSignupLink">Sign up here</a></p>
+                </div>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signUpForm" class="auth-form hidden" onsubmit="handleSignUp(event)">
+                <div class="form-header">
+                    <h2 id="signUpTitle">Create Account</h2>
+                    <p id="signUpDesc">Begin your transformation journey</p>
+                </div>
+                <div class="form-group">
+                    <label for="signUpName" id="nameFieldLabel">Full Name</label>
+                    <input type="text" id="signUpName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="signUpEmail" id="signUpEmailLabel">Email Address</label>
+                    <input type="email" id="signUpEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="signUpPassword" id="signUpPasswordLabel">Password</label>
+                    <input type="password" id="signUpPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="signUpRegion" id="regionLabel">Region</label>
+                    <select id="signUpRegion" required>
+                        <option value="">Select your region</option>
+                        <option value="cameroon">Cameroon</option>
+                        <option value="international">International</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="form-buttons button btn-submit" id="signUpBtn">Sign Up</button>
+                    <button type="button" class="form-buttons button btn-cancel" onclick="closeAuthModal()" id="cancelSignUpBtn">Cancel</button>
+                </div>
+                <div class="form-toggle">
+                    <p id="alreadyAccountText">Already have an account? <a onclick="toggleAuthForm()" id="goToSignInLink">Sign in here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Coordinator Modal (Hidden - Only for Demo) -->
+    <div class="auth-modal" id="coordinatorModal">
+        <div class="auth-form-container">
+            <form id="coordinatorForm" onsubmit="handleCoordinatorLogin(event)">
+                <div class="form-header">
+                    <h2>Coordinator Access</h2>
+                    <p>Admin Panel - Full Course Access</p>
+                </div>
+                <div class="form-group">
+                    <label for="coordPassword">Coordinator Password</label>
+                    <input type="password" id="coordPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="form-buttons button btn-submit">Access Dashboard</button>
+                    <button type="button" class="form-buttons button btn-cancel" onclick="closeCoordinatorModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        let appState = {
+            language: 'en',
+            isLoggedIn: false,
+            userRole: 'student', // 'student' or 'coordinator'
+            currentUser: {
+                name: '',
+                email: '',
+                region: ''
+            },
+            moduleProgress: {},
+            quizAnswers: {},
+            quizResults: {},
+            currentModuleId: 1,
+            currentQuestionIndex: 0
+        };
+
+        // Load state from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('appState');
+            if (saved) {
+                appState = JSON.parse(saved);
+            }
+            updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('appState', JSON.stringify(appState));
+        }
+
+        // Language toggle
+        function toggleLanguage() {
+            appState.language = appState.language === 'en' ? 'fr' : 'en';
+            updateAllText();
+            saveState();
+        }
+
+        // Update all text based on language
+        function updateAllText() {
+            const translations = {
+                en: {
+                    langBtn: 'Français',
+                    authBtn: 'Sign In',
+                    heroTitle: 'Servant Leadership Institute',
+                    heroSubtitle: 'The Servant Leadership Transformation Pathway',
+                    heroDesc: 'Transform your leadership journey through biblical principles, character development, and divine alignment. Become a Christ-centered leader who serves with integrity, humility, and purpose.',
+                    enrollBtn: 'Enroll Now',
+                    exploreBtn: 'Explore Course',
+                    missionTitle: '🎯 Mission Statement',
+                    missionText: 'To equip, develop, and transform men and women into Christ-centered servant leaders who lead through stewardship, integrity, and values, impacting families, organizations, and nations through purposeful influence and divine alignment.',
+                    visionTitle: '👁️ Vision Statement',
+                    visionText: 'To raise a global generation of servant leaders who reflect the character of Jesus Christ, leading with humility, excellence, and wisdom—transforming society through service, stewardship, and godly influence.',
+                    valueTitle: '💡 Value Proposition',
+                    valueIntro: 'The Servant Leadership Institute exists to provide a transformational leadership pathway that goes beyond theory into identity formation, character development, and practical leadership application.',
+                    valueOffer: 'We offer:',
+                    tagline: '👉 We don\'t just train leaders. We form servant leaders who transform environments.',
+                    courseTitle: 'The Servant Leadership Transformation Pathway',
+                    courseSubtitle: '10 Transformational Modules: Identity → Formation → Stewardship → Influence → Legacy',
+                    teaserLabel: '🎁 Free Preview',
+                    teaserDesc: 'Access the first module as a free teaser to experience our transformational methodology.',
+                    startTeaserBtn: 'Start Free Module 1',
+                    backToModulesBtn: '← Back to Modules',
+                    backToLessonBtn: '← Back to Lesson',
+                    dashboardTitle: 'My Learning Dashboard',
+                    dashboardWelcome: 'Welcome back! Continue your transformation journey.',
+                    myProgressTitle: 'My Module Progress',
+                    pricingTitle: 'Course Pricing',
+                    cameroonLabel: 'Cameroonians',
+                    foreignLabel: 'International (Foreign)',
+                    paymentMethodsLabel: 'Payment Methods:',
+                    contactTitle: 'Program Coordinator',
+                    nameLabel: 'Name',
+                    emailLabel: 'Email',
+                    phoneLabel: 'Telephone',
+                    whatsappLabel: 'WhatsApp',
+                    signInTitle: 'Sign In',
+                    signInDesc: 'Access your learning dashboard',
+                    emailFieldLabel: 'Email Address',
+                    passwordFieldLabel: 'Password',
+                    signInBtn: 'Sign In',
+                    cancelBtn: 'Cancel',
+                    noAccountText: 'Don\'t have an account?',
+                    goToSignupLink: 'Sign up here',
+                    signUpTitle: 'Create Account',
+                    signUpDesc: 'Begin your transformation journey',
+                    nameFieldLabel: 'Full Name',
+                    signUpEmailLabel: 'Email Address',
+                    signUpPasswordLabel: 'Password',
+                    regionLabel: 'Region',
+                    signUpBtn: 'Sign Up',
+                    cancelSignUpBtn: 'Cancel',
+                    alreadyAccountText: 'Already have an account?',
+                    goToSignInLink: 'Sign in here'
+                },
+                fr: {
+                    langBtn: 'English',
+                    authBtn: 'Connexion',
+                    heroTitle: 'Institut de Leadership Serviteur',
+                    heroSubtitle: 'Le Chemin de Transformation du Leadership Serviteur',
+                    heroDesc: 'Transformez votre parcours de leadership à travers les principes bibliques, le développement du caractère et l\'alignement divin. Devenez un leader centré sur le Christ qui sert avec intégrité, humilité et objectif.',
+                    enrollBtn: 'S\'inscrire maintenant',
+                    exploreBtn: 'Explorer le cours',
+                    missionTitle: '🎯 Déclaration de Mission',
+                    missionText: 'Équiper, développer et transformer des hommes et des femmes en leaders serviteurs centrés sur le Christ qui dirigent par l\'intendance, l\'intégrité et les valeurs, impactant les familles, les organisations et les nations par l\'influence intentionnelle et l\'alignement divin.',
+                    visionTitle: '👁️ Déclaration de Vision',
+                    visionText: 'Susciter une génération mondiale de leaders serviteurs qui reflètent le caractère de Jésus-Christ, dirigeant avec humilité, excellence et sagesse—transformant la société par le service, l\'intendance et l\'influence pieuse.',
+                    valueTitle: '💡 Proposition de Valeur',
+                    valueIntro: 'L\'Institut de Leadership Serviteur existe pour fournir un chemin de transformation du leadership qui va au-delà de la théorie vers la formation de l\'identité, le développement du caractère et l\'application pratique du leadership.',
+                    valueOffer: 'Nous offrons:',
+                    tagline: '👉 Nous ne formons pas seulement des leaders. Nous formons des leaders serviteurs qui transforment les environnements.',
+                    courseTitle: 'Le Chemin de Transformation du Leadership Serviteur',
+                    courseSubtitle: '10 Modules Transformationnels: Identité → Formation → Intendance → Influence → Héritage',
+                    teaserLabel: '🎁 Aperçu Gratuit',
+                    teaserDesc: 'Accédez au premier module comme aperçu gratuit pour expérimenter notre méthodologie transformationnelle.',
+                    startTeaserBtn: 'Commencer le Module 1 Gratuit',
+                    backToModulesBtn: '← Retour aux Modules',
+                    backToLessonBtn: '← Retour à la Leçon',
+                    dashboardTitle: 'Mon Tableau de Bord d\'Apprentissage',
+                    dashboardWelcome: 'Bienvenue! Poursuivez votre parcours de transformation.',
+                    myProgressTitle: 'Ma Progression des Modules',
+                    pricingTitle: 'Tarification des Cours',
+                    cameroonLabel: 'Camerounais',
+                    foreignLabel: 'International (Étranger)',
+                    paymentMethodsLabel: 'Méthodes de Paiement:',
+                    contactTitle: 'Coordinateur du Programme',
+                    nameLabel: 'Nom',
+                    emailLabel: 'E-mail',
+                    phoneLabel: 'Téléphone',
+                    whatsappLabel: 'WhatsApp',
+                    signInTitle: 'Connexion',
+                    signInDesc: 'Accédez à votre tableau de bord d\'apprentissage',
+                    emailFieldLabel: 'Adresse E-mail',
+                    passwordFieldLabel: 'Mot de passe',
+                    signInBtn: 'Connexion',
+                    cancelBtn: 'Annuler',
+                    noAccountText: 'Vous n\'avez pas de compte?',
+                    goToSignupLink: 'S\'inscrire ici',
+                    signUpTitle: 'Créer un Compte',
+                    signUpDesc: 'Commencez votre parcours de transformation',
+                    nameFieldLabel: 'Nom Complet',
+                    signUpEmailLabel: 'Adresse E-mail',
+                    signUpPasswordLabel: 'Mot de passe',
+                    regionLabel: 'Région',
+                    signUpBtn: 'S\'inscrire',
+                    cancelSignUpBtn: 'Annuler',
+                    alreadyAccountText: 'Vous avez déjà un compte?',
+                    goToSignInLink: 'Se connecter ici',
+                    quickContactTitle: 'Coordinateur du Programme - Contact Direct',
+                    emailContactLabel: 'Adresse E-mail',
+                    callLabel: 'Appel',
+                    sendEmailBtn: 'Envoyer un E-mail',
+                    callBtn: 'Appeler Maintenant',
+                    whatsappBtn: 'Message sur WhatsApp',
+                    pricingOverviewTitle: 'Tarification des Cours',
+                    cameroonPricingLabel: 'Pour les Camerounais',
+                    foreignPricingLabel: 'Pour l\'International (Étranger)',
+                    paymentMethodsTitle: 'Méthodes de Paiement:',
+                    intlPaymentMethodsTitle: 'Méthodes de Paiement:',
+                    enrollCameroonBtn2: 'S\'inscrire Maintenant',
+                    enrollForeignBtn2: 'S\'inscrire Maintenant'
+                }
+            };
+
+            const lang = appState.language;
+            const trans = translations[lang];
+
+            for (const [key, value] of Object.entries(trans)) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+        }
+
+        // Course Data
+        const modules = [
+            {
+                id: 1,
+                title: 'Understanding Servant Leadership: The Kingdom Model',
+                focus: ['Meaning of servant leadership', 'Leadership as stewardship, not status', 'Kingdom-based leadership mindset', 'Foundations of servant leadership modelled after Jesus Christ'],
+                hook: 'What if leadership isn\'t about power or position, but about service and stewardship? Discover a revolutionary approach to leadership that mirrors the example of Jesus Christ.',
+                keyBible: 'Matthew 20:26-28',
+                bibleVerse: '"Whoever wants to become great among you must be your servant, and whoever wants to be first must be your slave—just as the Son of Man did not come to be served, but to serve, and to give his life as a ransom for many."',
+                scriptureInsight: 'Jesus redefined leadership by placing service at its core. True greatness comes from humble service to others, not from exerting authority or control.',
+                quote: '"The greatest leader is not necessarily the one who makes the biggest decisions, but the one who makes the most people feel like they can make a difference." - Simon Sinek',
+                practicalApplication: 'Reflect on your current leadership approach. How much of your motivation stems from position or power? How can you begin to shift toward servant-based leadership in your daily interactions?'
+            },
+            {
+                id: 2,
+                title: 'Leadership Identity – Who Am I as a Servant Leader?',
+                focus: ['Identity before assignment', 'Personal values and mission statement', 'Discovering divine purpose and calling', 'Becoming before doing', 'Self-awareness as a leader'],
+                hook: 'Before you can lead others effectively, you must know who you are. True transformation begins with understanding your identity and purpose.',
+                keyBible: 'Ephesians 4:1-3',
+                bibleVerse: '"As a prisoner for the Lord, then, I urge you to live a life worthy of the calling you have received. Be completely humble and gentle; be patient, bearing with one another in love."',
+                scriptureInsight: 'Paul emphasizes that our calling (who we are) must precede our actions (what we do). Our identity in Christ determines how we lead and serve others.',
+                quote: '"You can\'t lead without being clear about who you are and what you stand for. That clarity is your foundation." - Unknown',
+                practicalApplication: 'Write a personal mission statement that reflects your values and calling as a leader. What defines your leadership identity?'
+            },
+            {
+                id: 3,
+                title: 'Biblical Foundations of Servant Leadership',
+                focus: ['Scriptural foundations of servant leadership', 'Jesus\' leadership model in action', 'Key biblical leadership principles', 'Kingdom authority and humility balance'],
+                hook: 'The Bible provides a clear blueprint for leadership. Explore the timeless principles that Jesus modeled and that leaders throughout Scripture embodied.',
+                keyBible: 'John 13:3-5',
+                bibleVerse: '"Jesus knew that the Father had put all things under his power, and that he had come from God and was returning to God; so he got up from the supper and took off his outer clothing, and wrapped a towel around his waist. After that, he poured water into a basin and began to wash his disciples\' feet."',
+                scriptureInsight: 'Jesus washed the disciples\' feet—an act of ultimate humility and service. Despite having all authority, He chose to serve. This is the biblical model of leadership.',
+                quote: '"The servant leader is servant first." - Robert K. Greenleaf',
+                practicalApplication: 'Study one biblical leader (Moses, David, Paul, etc.) and identify their servant-leadership qualities. How can you apply their example?'
+            },
+            {
+                id: 4,
+                title: 'The Heart and Character of a Servant Leader',
+                focus: ['Integrity, humility, and discipline', 'Leadership motives and inner purity', 'Character before competence', 'Building trust through consistency'],
+                hook: 'Character is the bedrock of authentic leadership. Without integrity and humility, all other leadership skills are hollow.',
+                keyBible: 'Proverbs 27:12',
+                bibleVerse: '"The prudent see danger and take refuge, but the simple keep going and pay the penalty."',
+                scriptureInsight: 'True wisdom involves discernment and self-awareness. Leaders of character continually examine their hearts and motives.',
+                quote: '"Character is who you are when no one is looking." - John Wooden',
+                practicalApplication: 'Assess your integrity in three key areas: private conduct, financial dealings, and how you treat those who cannot benefit you.'
+            },
+            {
+                id: 5,
+                title: 'Renewing the Mind and Emotional Maturity',
+                focus: ['Transforming thought patterns', 'Emotional intelligence in leadership', 'Handling pressure, criticism, and responsibility', 'Developing stability and wisdom'],
+                hook: 'Your thoughts shape your leadership. Learn to renew your mind and develop emotional intelligence to lead with wisdom and stability.',
+                keyBible: 'Romans 12:2',
+                bibleVerse: '"Do not conform to the pattern of this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what God\'s will is—his good, pleasing and perfect will."',
+                scriptureInsight: 'Transformation begins in the mind. A leader\'s thought patterns directly influence their emotional responses and leadership decisions.',
+                quote: '"Leaders who understand their emotions are better equipped to manage others." - Daniel Goleman',
+                practicalApplication: 'Identify a limiting belief you hold about yourself as a leader. Challenge it with Scripture and replace it with a truth-based perspective.'
+            },
+            {
+                id: 6,
+                title: 'Healing and Wholeness for Leadership Growth',
+                focus: ['Inner healing and emotional restoration', 'Breaking limitations from past experiences', 'Overcoming insecurity and fear', 'Becoming whole to lead others well'],
+                hook: 'Unhealed wounds limit leadership potential. This module explores how to find healing and wholeness to lead with freedom and confidence.',
+                keyBible: '2 Corinthians 1:3-4',
+                bibleVerse: '"Praise be to the God and Father of our Lord Jesus Christ, the Father of compassion and the God of all comfort, who comforts us in all our troubles, so that we can comfort those in any trouble with the comfort ourselves receive from God."',
+                scriptureInsight: 'God\'s healing in our lives equips us to serve and heal others. Our pain becomes our ministry when transformed through Christ.',
+                quote: '"Healing doesn\'t mean the damage never existed, but it means the damage no longer controls your life." - Unknown',
+                practicalApplication: 'Identify an area where past hurt may be limiting your leadership. Consider seeking counseling or prayer support for healing.'
+            },
+            {
+                id: 7,
+                title: 'Stewardship of People, Resources, and Purpose',
+                focus: ['People as divine assignments', 'Managing time, money, and influence', 'Responsibility and accountability', 'Purpose-driven leadership stewardship'],
+                hook: 'Everything is on loan from God. Learn to steward people, resources, and your divine assignment with excellence and accountability.',
+                keyBible: '1 Peter 4:10',
+                bibleVerse: '"Each of you should use whatever gift you have received to serve others, as faithful stewards of God\'s grace in its various forms."',
+                scriptureInsight: 'We are stewards, not owners. Our resources, talents, and influence are divine trusts to be managed responsibly.',
+                quote: '"Stewardship is about accountability to God, not just management of resources." - Randy Alcorn',
+                practicalApplication: 'Audit how you steward your time, finances, and relationships. Are these aligned with your servant-leadership values?'
+            },
+            {
+                id: 8,
+                title: 'Divine Alignment and Kingdom Direction',
+                focus: ['Hearing God in leadership decisions', 'Prayer, discernment, and obedience', 'Walking in divine timing and instruction', 'Leading under spiritual guidance'],
+                hook: 'The most effective leaders are those who are aligned with God\'s direction. Learn to discern and follow His guidance.',
+                keyBible: 'Proverbs 3:5-6',
+                bibleVerse: '"Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."',
+                scriptureInsight: 'Divine alignment requires trust and surrender. Leadership decisions rooted in God\'s direction supersede human wisdom.',
+                quote: '"Your assignment is God\'s responsibility. Your responsibility is obedience." - Lukong Chrysantus',
+                practicalApplication: 'In your next major leadership decision, pause and seek God\'s direction through prayer and consultation before proceeding.'
+            },
+            {
+                id: 9,
+                title: 'Influence Through Values, Communication, and Relationships',
+                focus: ['Leading through values, not control', 'Effective leadership communication', 'Building strong teams and relationships', 'Creating positive leadership culture'],
+                hook: 'True influence flows from authentic relationships and clear communication. Discover how to build trust and inspire your team.',
+                keyBible: '1 Thessalonians 5:11-12',
+                bibleVerse: '"Therefore encourage one another and build each other up, just as in fact you are doing."',
+                scriptureInsight: 'Leadership influence is built through encouragement, clear communication, and genuine care for people. Influence follows relationship.',
+                quote: '"People don\'t leave jobs; they leave managers. Relationship quality determines leadership effectiveness." - Unknown',
+                practicalApplication: 'Assess your communication style. Are you clear? Do your team members feel valued? What one communication habit can you improve?'
+            },
+            {
+                id: 10,
+                title: 'Excellence, Accountability, and Leadership Multiplication',
+                focus: ['Excellence in leadership execution', 'Accountability and responsibility systems', 'Mentorship and leadership reproduction', 'Raising new servant leaders and legacy building'],
+                hook: 'The ultimate measure of leadership is what you leave behind. Discover how to create a culture of excellence and develop the next generation of leaders.',
+                keyBible: '2 Timothy 2:2',
+                bibleVerse: '"And the things you have heard me say in the presence of many witnesses entrust to reliable people who will also be qualified to teach others."',
+                scriptureInsight: 'Leadership multiplication is the ultimate legacy. Paul emphasizes the importance of developing others to continue the work.',
+                quote: '"A leader\'s greatest achievement is multiplying themselves in others." - Unknown',
+                practicalApplication: 'Identify one person you can mentor and develop as a future leader. Commit to a structured mentorship plan.'
+            }
+        ];
+
+        // Generate quiz questions (15 per module)
+        function generateQuizQuestions(moduleId) {
+            const sampleQuestions = [
+                { q: 'What is the primary focus of servant leadership?', options: ['Power and authority', 'Service and stewardship', 'Profit and success', 'Control and management'], correct: 1 },
+                { q: 'According to Jesus in Matthew 20:26, who is the greatest?', options: ['The most powerful', 'The wealthiest', 'The servant of all', 'The oldest'], correct: 2 },
+                { q: 'What should come before action in true leadership?', options: ['Success', 'Experience', 'Identity and values', 'Popularity'], correct: 2 },
+                { q: 'Which biblical figure washed the disciples\' feet?', options: ['Peter', 'Paul', 'Jesus', 'John'], correct: 2 },
+                { q: 'What is a key characteristic of emotional maturity in leaders?', options: ['Never feeling stressed', 'Managing emotions wisely', 'Avoiding difficult decisions', 'Controlling others\' emotions'], correct: 1 },
+                { q: 'How should leaders view their resources?', options: ['As personal possessions', 'As divine trusts to steward', 'As tools for personal gain', 'As unlimited assets'], correct: 1 },
+                { q: 'What is the foundation of true influence?', options: ['Position power', 'Authentic relationships', 'Wealth', 'Age and experience'], correct: 1 },
+                { q: 'Who is ultimately responsible for guiding a servant leader\'s decisions?', options: ['The team', 'The organization', 'God', 'Personal intuition'], correct: 2 },
+                { q: 'What does Proverbs 27:12 emphasize about leadership?', options: ['Speed of decision making', 'Discernment and prudence', 'Risk-taking ability', 'Confidence over caution'], correct: 1 },
+                { q: 'How should leaders communicate with their teams?', options: ['With authority and control', 'Honestly and encouragingly', 'Minimally', 'Only when necessary'], correct: 1 },
+                { q: 'What is the ultimate leadership legacy?', options: ['Financial success', 'Personal recognition', 'Multiplying leaders', 'Organizational growth'], correct: 2 },
+                { q: 'According to 2 Corinthians 1, how is healing connected to leadership?', options: ['Healing is not relevant', 'We comfort others with our own healing', 'Leaders never need healing', 'Healing is personal only'], correct: 1 },
+                { q: 'What does "divine alignment" mean in leadership?', options: ['Aligning with organizational goals', 'Aligning with God\'s direction', 'Aligning with team preferences', 'Aligning with market trends'], correct: 1 },
+                { q: 'How does character relate to competence in servant leadership?', options: ['Competence is more important', 'Character comes first', 'They are equally irrelevant', 'Only competence matters'], correct: 1 },
+                { q: 'What is the main purpose of mentorship according to 2 Timothy 2:2?', options: ['Personal advancement', 'Reproducing leaders', 'Maintaining control', 'Gathering followers'], correct: 1 }
+            ];
+            return sampleQuestions;
+        }
+
+        // Show/Hide Sections
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Auth Modal
+        function showAuthModal(mode = 'signin') {
+            document.getElementById('authModal').classList.add('active');
+            if (mode === 'signup') {
+                document.getElementById('signInForm').classList.add('hidden');
+                document.getElementById('signUpForm').classList.remove('hidden');
+            } else {
+                document.getElementById('signInForm').classList.remove('hidden');
+                document.getElementById('signUpForm').classList.add('hidden');
+            }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function closeCoordinatorModal() {
+            document.getElementById('coordinatorModal').classList.remove('active');
+        }
+
+        function toggleAuthForm() {
+            document.getElementById('signInForm').classList.toggle('hidden');
+            document.getElementById('signUpForm').classList.toggle('hidden');
+        }
+
+        // Handle Sign In
+        function handleSignIn(event) {
+            event.preventDefault();
+            const email = document.getElementById('signInEmail').value;
+            const password = document.getElementById('signInPassword').value;
+
+            // Coordinator access (demo)
+            if (email === 'coordinator@sli.org' && password === 'coordinator123') {
+                appState.isLoggedIn = true;
+                appState.userRole = 'coordinator';
+                appState.currentUser.name = 'Coordinator';
+                appState.currentUser.email = email;
+                saveState();
+                closeAuthModal();
+                showDashboard();
+                return;
+            }
+
+            // Regular user login (demo)
+            appState.isLoggedIn = true;
+            appState.userRole = 'student';
+            appState.currentUser.name = email.split('@')[0];
+            appState.currentUser.email = email;
+            appState.moduleProgress[1] = { attempted: true, score: 0, status: 'in-progress' };
+            saveState();
+            closeAuthModal();
+            showDashboard();
+        }
+
+        // Handle Sign Up
+        function handleSignUp(event) {
+            event.preventDefault();
+            const name = document.getElementById('signUpName').value;
+            const email = document.getElementById('signUpEmail').value;
+            const region = document.getElementById('signUpRegion').value;
+
+            appState.isLoggedIn = true;
+            appState.userRole = 'student';
+            appState.currentUser.name = name;
+            appState.currentUser.email = email;
+            appState.currentUser.region = region;
+            appState.moduleProgress[1] = { attempted: false, score: 0, status: 'available' };
+            saveState();
+            closeAuthModal();
+            showDashboard();
+        }
+
+        // Handle Coordinator Login
+        function handleCoordinatorLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('coordPassword').value;
+            if (password === 'admin123') {
+                appState.isLoggedIn = true;
+                appState.userRole = 'coordinator';
+                saveState();
+                closeCoordinatorModal();
+                showDashboard();
+            } else {
+                alert('Invalid coordinator password');
+            }
+        }
+
+        // Update UI based on login status
+        function updateUI() {
+            const authBtn = document.getElementById('authBtn');
+            if (appState.isLoggedIn) {
+                authBtn.textContent = `Hello, ${appState.currentUser.name}`;
+                authBtn.onclick = () => {
+                    appState.isLoggedIn = false;
+                    appState.userRole = 'student';
+                    appState.currentUser = {};
+                    saveState();
+                    updateUI();
+                    showSection('homeSection');
+                };
+            } else {
+                const lang = appState.language;
+                authBtn.textContent = lang === 'en' ? 'Sign In' : 'Connexion';
+                authBtn.onclick = () => showAuthModal();
+            }
+            renderModules();
+        }
+
+        // Render Modules
+        function renderModules() {
+            const grid = document.getElementById('modulesGrid');
+            grid.innerHTML = '';
+
+            modules.forEach(module => {
+                const canAccess = appState.userRole === 'coordinator' || module.id === 1 || (appState.isLoggedIn && appState.moduleProgress[module.id - 1]?.score >= 80);
+                const status = appState.moduleProgress[module.id];
+                let statusBadge = 'status-locked';
+                let statusText = appState.language === 'en' ? 'Locked' : 'Verrouillé';
+
+                if (appState.userRole === 'coordinator') {
+                    statusBadge = 'status-available';
+                    statusText = appState.language === 'en' ? 'Available (Admin)' : 'Disponible (Admin)';
+                } else if (module.id === 1) {
+                    statusBadge = 'status-available';
+                    statusText = appState.language === 'en' ? 'Free Preview' : 'Aperçu Gratuit';
+                } else if (status?.score >= 80) {
+                    statusBadge = 'status-completed';
+                    statusText = appState.language === 'en' ? `Completed (${status.score}%)` : `Complété (${status.score}%)`;
+                } else if (appState.isLoggedIn && status?.attempted) {
+                    statusBadge = 'status-in-progress';
+                    statusText = appState.language === 'en' ? `In Progress (${status.score}%)` : `En cours (${status.score}%)`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'module-card';
+                card.innerHTML = `
+                    <div class="module-header">
+                        <div class="module-number">Module ${module.id}</div>
+                        <div class="module-title">${module.title}</div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-focus">
+                            <ul>
+                                ${module.focus.map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="module-status">
+                        <span class="status-badge ${statusBadge}">${statusText}</span>
+                        ${canAccess ? `<button class="btn-primary" onclick="startModule(${module.id})">Start</button>` : '<span style="color: #999;">Requires 80%</span>'}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Start Module
+        function startModule(moduleId) {
+            appState.currentModuleId = moduleId;
+            appState.currentQuestionIndex = 0;
+            showLessonContent(moduleId);
+            showSection('lessonSection');
+        }
+
+        // Show Lesson Content
+        function showLessonContent(moduleId) {
+            const module = modules[moduleId - 1];
+            const lessonContent = document.getElementById('lessonContent');
+
+            lessonContent.innerHTML = `
+                <div class="lesson-header">
+                    <h1>Module ${module.id}: ${module.title}</h1>
+                </div>
+
+                <div class="lesson-section">
+                    <h3>🎯 Module Hook</h3>
+                    <p>${module.hook}</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h3>📖 Key Scripture</h3>
+                    <div class="bible-verse">
+                        <p>${module.bibleVerse}</p>
+                        <div class="scripture-reference">${module.keyBible}</div>
+                    </div>
+                </div>
+
+                <div class="lesson-section">
+                    <h3>💡 Scripture Insight</h3>
+                    <p>${module.scriptureInsight}</p>
+                </div>
+
+                <div class="lesson-section">
+                    <h3>📝 Leadership Quote</h3>
+                    <div class="quote-box">${module.quote}</div>
+                </div>
+
+                <div class="lesson-section">
+                    <h3>🔧 Practical Application</h3>
+                    <p>${module.practicalApplication}</p>
+                </div>
+
+                <div class="lesson-section" style="background: linear-gradient(135deg, #E8F4FF 0%, #F0F8FF 100%); padding: 2rem; border-radius: 8px; margin-top: 2rem; text-align: center;">
+                    <h3>Ready to Test Your Knowledge?</h3>
+                    <p style="margin-bottom: 1.5rem;">Complete the 15-question quiz to assess your understanding and progress to the next module. You need 80% to pass.</p>
+                    <button class="btn-primary" onclick="startQuiz(${moduleId})" style="font-size: 1.1rem; padding: 1rem 2rem;">Start Quiz</button>
+                </div>
+            `;
+        }
+
+        // Start Quiz
+        function startQuiz(moduleId) {
+            appState.currentModuleId = moduleId;
+            appState.currentQuestionIndex = 0;
+            appState.quizAnswers = {};
+            appState.quizResults = {};
+            showQuizContent();
+            showSection('quizSection');
+        }
+
+        // Show Quiz Content
+        function showQuizContent() {
+            const moduleId = appState.currentModuleId;
+            const questions = generateQuizQuestions(moduleId);
+            const currentQuestion = appState.currentQuestionIndex;
+            const question = questions[currentQuestion];
+
+            const quizContent = document.getElementById('quizContent');
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+            quizContent.innerHTML = `
+                <div class="quiz-header">
+                    <h2>Module ${moduleId} Quiz</h2>
+                    <div class="quiz-progress">
+                        <span id="progressText">Question ${currentQuestion + 1} of ${questions.length}</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card active">
+                    <div class="question-number">Question ${currentQuestion + 1}</div>
+                    <div class="question-text">${question.q}</div>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <button class="option-btn" onclick="selectAnswer(${index}, ${question.correct})" id="option-${index}">
+                                <strong>${String.fromCharCode(65 + index)}.</strong> ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button class="btn-nav btn-prev" onclick="previousQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>← Previous</button>
+                    <button class="btn-nav btn-next" onclick="nextQuestion()" ${currentQuestion === questions.length - 1 ? 'disabled' : ''}>Next →</button>
+                    ${currentQuestion === questions.length - 1 ? '<button class="btn-nav btn-submit-quiz" onclick="submitQuiz()">Submit Quiz</button>' : ''}
+                </div>
+            `;
+        }
+
+        // Select Answer
+        function selectAnswer(selectedIndex, correctIndex) {
+            appState.quizAnswers[appState.currentQuestionIndex] = selectedIndex;
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById(`option-${selectedIndex}`).classList.add('selected');
+        }
+
+        // Next Question
+        function nextQuestion() {
+            const questions = generateQuizQuestions(appState.currentModuleId);
+            if (appState.currentQuestionIndex < questions.length - 1) {
+                appState.currentQuestionIndex++;
+                showQuizContent();
+            }
+        }
+
+        // Previous Question
+        function previousQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                appState.currentQuestionIndex--;
+                showQuizContent();
+            }
+        }
+
+        // Submit Quiz
+        function submitQuiz() {
+            const questions = generateQuizQuestions(appState.currentModuleId);
+            let score = 0;
+
+            Object.keys(appState.quizAnswers).forEach(questionIndex => {
+                if (parseInt(appState.quizAnswers[questionIndex]) === questions[questionIndex].correct) {
+                    score++;
+                }
+            });
+
+            const percentage = Math.round((score / questions.length) * 100);
+            const passed = percentage >= 80;
+
+            appState.moduleProgress[appState.currentModuleId] = {
+                attempted: true,
+                score: percentage,
+                status: passed ? 'completed' : 'failed'
+            };
+
+            saveState();
+            showQuizResults(percentage, passed, score, questions.length);
+        }
+
+        // Show Quiz Results
+        function showQuizResults(percentage, passed, score, total) {
+            const quizContent = document.getElementById('quizContent');
+            const moduleId = appState.currentModuleId;
+
+            quizContent.innerHTML = `
+                <div class="quiz-results">
+                    <div class="results-score">${percentage}%</div>
+                    <div class="results-message">${appState.language === 'en' ? 'Quiz Complete!' : 'Quiz Terminé!'}</div>
+                    <div class="results-status ${passed ? 'results-passed' : 'results-failed'}">
+                        ${passed 
+                            ? (appState.language === 'en' ? '✓ Congratulations! You passed.' : '✓ Félicitations! Vous avez réussi.')
+                            : (appState.language === 'en' ? '✗ You did not meet the 80% requirement.' : '✗ Vous n\'avez pas atteint la note de 80%.')
+                        }
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 1.5rem; font-weight: 500;">
+                        ${appState.language === 'en' ? `You scored ${score} out of ${total} questions correctly.` : `Vous avez répondu correctement à ${score} questions sur ${total}.`}
+                    </p>
+
+                    ${passed ? `
+                        <div style="background: var(--success-green); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <p style="margin-bottom: 0.5rem; font-weight: 600;">🎓 ${appState.language === 'en' ? 'Next Steps' : 'Prochaines Étapes'}</p>
+                            <p>${appState.language === 'en' 
+                                ? `Module ${moduleId} is now complete. You have unlocked access to Module ${moduleId + 1}.` 
+                                : `Le module ${moduleId} est maintenant terminé. Vous avez accès au module ${moduleId + 1}.`}
+                            </p>
+                        </div>
+                    ` : `
+                        <div style="background: var(--warning-orange); color: white; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <p style="margin-bottom: 0.5rem; font-weight: 600;">📚 ${appState.language === 'en' ? 'Try Again' : 'Réessayer'}</p>
+                            <p>${appState.language === 'en' 
+                                ? 'Review the lesson material and take the quiz again.' 
+                                : 'Revoyez le matériel de cours et reprenez le quiz.'}</p>
+                        </div>
+                    `}
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-primary" onclick="showSection('lessonSection')" style="flex: 1; min-width: 150px;">
+                            ${appState.language === 'en' ? 'Review Lesson' : 'Revoir la Leçon'}
+                        </button>
+                        ${passed ? `
+                            <button class="btn-primary" onclick="startModule(${moduleId + 1})" style="flex: 1; min-width: 150px;">
+                                ${appState.language === 'en' ? 'Next Module' : 'Module Suivant'}
+                            </button>
+                        ` : `
+                            <button class="btn-primary" onclick="startQuiz(${moduleId})" style="flex: 1; min-width: 150px;">
+                                ${appState.language === 'en' ? 'Retake Quiz' : 'Reprendre le Quiz'}
+                            </button>
+                        `}
+                        <button class="btn-secondary" onclick="showDashboard()" style="flex: 1; min-width: 150px;">
+                            ${appState.language === 'en' ? 'Dashboard' : 'Tableau de Bord'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Show Dashboard
+        function showDashboard() {
+            if (!appState.isLoggedIn) {
+                showAuthModal();
+                return;
+            }
+
+            const stats = document.getElementById('dashboardStats');
+            const completedModules = Object.values(appState.moduleProgress).filter(m => m.status === 'completed').length;
+            const overallScore = Object.values(appState.moduleProgress).length > 0
+                ? Math.round(Object.values(appState.moduleProgress).reduce((sum, m) => sum + (m.score || 0), 0) / Object.values(appState.moduleProgress).length)
+                : 0;
+
+            stats.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-label">${appState.language === 'en' ? 'Total Progress' : 'Progrès Total'}</div>
+                    <div class="stat-value">${Math.round((completedModules / 10) * 100)}%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">${appState.language === 'en' ? 'Modules Completed' : 'Modules Complétés'}</div>
+                    <div class="stat-value">${completedModules}/10</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">${appState.language === 'en' ? 'Average Score' : 'Score Moyen'}</div>
+                    <div class="stat-value">${overallScore}%</div>
+                </div>
+            `;
+
+            const progressGrid = document.getElementById('progressGrid');
+            progressGrid.innerHTML = '';
+
+            modules.forEach(module => {
+                const status = appState.moduleProgress[module.id];
+                let statusBadge = 'status-locked';
+                let statusText = appState.language === 'en' ? 'Locked' : 'Verrouillé';
+
+                if (module.id === 1) {
+                    statusBadge = 'status-available';
+                    statusText = appState.language === 'en' ? 'Free Preview' : 'Aperçu Gratuit';
+                } else if (status?.score >= 80) {
+                    statusBadge = 'status-completed';
+                    statusText = appState.language === 'en' ? `Completed (${status.score}%)` : `Complété (${status.score}%)`;
+                } else if (status?.attempted) {
+                    statusBadge = 'status-in-progress';
+                    statusText = appState.language === 'en' ? `In Progress (${status.score}%)` : `En cours (${status.score}%)`;
+                } else if (appState.moduleProgress[module.id - 1]?.score >= 80 || module.id === 1) {
+                    statusBadge = 'status-available';
+                    statusText = appState.language === 'en' ? 'Available' : 'Disponible';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'module-card';
+                card.innerHTML = `
+                    <div class="module-header">
+                        <div class="module-number">Module ${module.id}</div>
+                        <div class="module-title">${module.title}</div>
+                    </div>
+                    <div class="module-content">
+                        <div class="module-focus">
+                            <ul>
+                                ${module.focus.slice(0, 3).map(f => `<li>${f}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="module-status">
+                        <span class="status-badge ${statusBadge}">${statusText}</span>
+                        ${statusBadge !== 'status-locked' ? `<button class="btn-primary" onclick="startModule(${module.id})">Start</button>` : '<span style="color: #999;">Requires 80%</span>'}
+                    </div>
+                `;
+                progressGrid.appendChild(card);
+            });
+
+            // Show certificate button if all modules completed
+            const allCompleted = completedModules === 10 && overallScore >= 80;
+            if (allCompleted) {
+                const certContainer = document.createElement('div');
+                certContainer.innerHTML = `
+                    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #FFF9E6 0%, #FFFAF0 100%); border: 2px solid var(--gold-accent); border-radius: 12px;">
+                        <p style="color: var(--text-dark); font-size: 1.2rem; margin-bottom: 1rem; font-weight: 600;">🎓 Congratulations!</p>
+                        <p style="color: var(--text-light); margin-bottom: 1.5rem;">You have completed all modules and earned your certification.</p>
+                        <button class="btn-primary" onclick="showCertificate()" style="font-size: 1.1rem; padding: 1rem 2rem;">View Certificate</button>
+                    </div>
+                `;
+                document.getElementById('progressGrid').after(certContainer);
+            }
+
+            showSection('dashboardSection');
+        }
+
+        // Show Certificate
+        function showCertificate() {
+            const certificateHTML = `
+                <div class="certificate">
+                    <div class="certificate-header">
+                        <div class="certificate-title">Certificate of Completion</div>
+                        <div class="certificate-subtitle">Servant Leadership Institute</div>
+                    </div>
+                    <div class="certificate-content">
+                        <p style="color: var(--text-light); margin-bottom: 2rem;">This is to certify that</p>
+                        <div class="cert-value">${appState.currentUser.name}</div>
+                        <p style="color: var(--text-light); margin-bottom: 0.5rem;">has successfully completed</p>
+                        <div class="cert-value" style="font-size: 1.3rem;">The Servant Leadership Transformation Pathway</div>
+                        <p style="color: var(--text-light);">with a final score of ${Math.round(Object.values(appState.moduleProgress).reduce((sum, m) => sum + (m.score || 0), 0) / Object.values(appState.moduleProgress).length)}%</p>
+                    </div>
+                    <div class="certificate-footer">
+                        <div class="signature-line">
+                            <p style="border-top: 2px solid var(--text-dark); padding-top: 1rem;">Date</p>
+                            <p class="signature-name">${new Date().toLocaleDateString()}</p>
+                        </div>
+                        <div class="signature-line">
+                            <p style="border-top: 2px solid var(--text-dark); padding-top: 1rem;">Coordinator Signature</p>
+                            <p class="signature-name">Lukong Chrysantus</p>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">Course Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-primary" onclick="printCertificate()">Print Certificate</button>
+                    <button class="btn-secondary" onclick="downloadCertificate()">Download PDF</button>
+                    <button class="btn-secondary" onclick="showDashboard()">Back to Dashboard</button>
+                </div>
+            `;
+
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = certificateHTML;
+            document.body.appendChild(tempDiv);
+        }
+
+        // Print Certificate
+        function printCertificate() {
+            window.print();
+        }
+
+        // Download Certificate (placeholder)
+        function downloadCertificate() {
+            alert(appState.language === 'en' 
+                ? 'Certificate PDF will be sent to your email: ' + appState.currentUser.email 
+                : 'Le PDF du certificat sera envoyé à votre email: ' + appState.currentUser.email);
+        }
+
+        // Contact Functions
+        function sendEmail(email) {
+            window.location.href = `mailto:${email}?subject=Inquiry about Servant Leadership Institute Course`;
+        }
+
+        function callNumber(phoneNumber) {
+            // For web, this would require a phone integration or just show a dialog
+            const formattedNumber = '+237' + phoneNumber;
+            alert(appState.language === 'en' 
+                ? `Please call: ${formattedNumber}\n\nOr use the WhatsApp button for instant messaging.` 
+                : `Veuillez appeler: ${formattedNumber}\n\nOu utilisez le bouton WhatsApp pour la messagerie instantanée.`);
+        }
+
+        function openWhatsApp(phoneNumber) {
+            const message = appState.language === 'en' 
+                ? 'Hello, I am interested in enrolling for the Servant Leadership Transformation Pathway course.' 
+                : 'Bonjour, je suis intéressé par l\'inscription au cours Servant Leadership Transformation Pathway.';
+            const whatsappUrl = `https://wa.me/237${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateAllText();
+            renderModules();
+        });
+
+        // Logout function
+        function logout() {
+            appState.isLoggedIn = false;
+            appState.currentUser = {};
+            saveState();
+            updateUI();
+            showSection('homeSection');
+        }
+    </script>
+</body>
+</html>
